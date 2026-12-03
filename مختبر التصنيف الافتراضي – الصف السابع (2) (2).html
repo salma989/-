@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مختبر التصنيف الافتراضي – الصف السابع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f8f4;--card:#fff;--tx:#17332a;--mu:#5b7a6c;--pr:#1f9d6b;--pr2:#0f6e49;--ok:#1f9d6b;--bad:#e0483c;--ac:#f5a524;--bd:#cfe5da;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1f19;--card:#162b23;--tx:#e8f5ee;--mu:#9bbcab;--bd:#2a4a3d;--pr:#2cc58a;--pr2:#2cc58a}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Cairo','Tahoma',sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0f6e49,#1f9d6b);color:#fff;text-align:center;padding:22px 14px}
+header h1{margin:0;font-size:clamp(22px,5vw,34px);font-weight:900}
+header p{margin:4px 0 0;opacity:.92}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button,.btn{font:inherit;font-weight:700;border:2px solid var(--pr);background:var(--card);color:var(--pr2);padding:8px 16px;border-radius:999px;cursor:pointer}
+nav button.on,.btn{background:var(--pr);color:#fff}
+.btn:hover,nav button:hover{filter:brightness(1.08)}
+main{max-width:860px;margin:0 auto;padding:0 14px 30px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin:12px 0}
+.ladder{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lv{border:none;font:inherit;font-weight:700;color:#fff;border-radius:12px;padding:10px;cursor:pointer;display:flex;justify-content:center;gap:8px;transition:.2s}
+.lv:hover{transform:scale(1.03)}
+.lv small{opacity:.85;font-weight:400;direction:ltr}
+#info{min-height:96px}
+.big{font-size:64px;line-height:1}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.pick button{font:inherit;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:16px;padding:12px;cursor:pointer;font-weight:700}
+.pick button:hover{border-color:var(--pr)}
+.pick .big{display:block;margin-bottom:4px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--pr);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px}
+.chip.e{background:transparent;color:var(--mu);border:1px dashed var(--bd)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.opts button{font:inherit;font-weight:700;font-size:17px;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:14px;padding:14px 6px;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--pr)}
+.opts button.bad{background:var(--bad);color:#fff;border-color:var(--bad);animation:sh .4s}
+.opts button.good{background:var(--ok);color:#fff;border-color:var(--ok)}
+@keyframes sh{25%{transform:translateX(8px)}75%{transform:translateX(-8px)}}
+.msg{min-height:34px;font-weight:700;font-size:18px;text-align:center}
+.hint{background:#fff7e0;color:#6a4a00;border-radius:12px;padding:8px 12px;margin:8px 0}
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:700}
+.tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.tray button{font:inherit;font-weight:700;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:12px;padding:8px 14px;cursor:pointer}
+.slot{display:inline-block;min-width:92px;border:2px dashed var(--bd);border-radius:10px;padding:2px 8px;margin:3px;text-align:center}
+.slot.f{background:var(--ok);color:#fff;border:2px solid var(--ok)}
+.fall{position:fixed;top:-40px;font-size:28px;pointer-events:none;animation:fl 2.6s linear forwards;z-index:50}
+@keyframes fl{to{transform:translateY(110vh) rotate(360deg)}}
+footer{text-align:center;color:var(--mu);padding:18px 12px 28px;border-top:1px solid var(--bd);font-size:15px}
+footer b{color:var(--tx)}
+#snd{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;border-radius:50%;width:46px;height:46px;padding:0;font-size:22px}
+</style>
+</head>
+<body>
+<header>
+<h1>🔬 مختبر التصنيف الافتراضي</h1>
+<p>تعلّم مستويات التصنيف السبعة ثم صنّف الحيوانات بنفسك! – الصف السابع</p>
+</header>
+<nav>
+<button class="on" data-t="learn">📚 تعلّم</button>
+<button data-t="order">🧩 رتّب المستويات</button>
+<button data-t="lab">🧪 المختبر</button>
+</nav>
+<main>
+
+<section id="learn" class="on">
+<div class="card"><b>ما هو التصنيف؟</b> هو ترتيب الكائنات الحية في مجموعات حسب صفاتها المشتركة. نبدأ بمجموعة كبيرة جدًا ثم نصغّرها خطوة بخطوة حتى نصل إلى <b>نوع واحد</b>. 🧠 للحفظ: <b>م ش ط ر ع ج ن</b></div>
+<div class="ladder" id="ladder"></div>
+<div class="card" id="info"><span>👆 اضغط على أي مستوى لتعرف المزيد.</span></div>
+<div class="card"><b>🦁 مثال: تصنيف الأسد</b><div id="lionEx" class="crumbs"></div></div>
+</section>
+
+<section id="order">
+<div class="card"><b>🧩 رتّب المستويات من الأكبر (الأعم) إلى الأصغر (الأخص)</b>
+<p class="msg" id="omsg">اضغط على المستوى الأول…</p>
+<div id="oslots"></div><div class="tray" id="otray"></div>
+<div style="text-align:center"><button class="btn" id="oreset">🔄 إعادة الخلط</button></div></div>
+</section>
+
+<section id="lab">
+<div id="pickBox"><div class="card"><b>🧪 اختر الحيوان الذي تريد تصنيفه:</b></div><div class="pick" id="animals"></div></div>
+<div id="play" style="display:none">
+<div class="bar card"><span>⭐ النقاط: <b id="sc">0</b></span><span>🔥 تتابع: <b id="st">0</b></span><span id="lvlname"></span></div>
+<div class="card" style="text-align:center"><div class="big" id="aemoji"></div><b id="aname"></b>
+<div class="hint" id="hint"></div>
+<div class="crumbs" id="crumbs"></div>
+<p style="margin:6px 0"><b id="q"></b></p>
+<div class="opts" id="opts"></div>
+<div class="msg" id="fb"></div>
+<button class="btn" id="back">↩ اختيار حيوان آخر</button></div>
+</div>
+</section>
+
+</main>
+<footer>
+<div>إعداد المعلم: <b>صبري ربيع</b></div>
+<div>مدرسة <b>صفوان بن أمية</b></div>
+<div>إشراف رئيس القسم: <b>طلال الرشيدي</b></div>
+</footer>
+<button class="btn" id="snd" title="الصوت">🔊</button>
+
+<script>
+const L=[
+{n:'المملكة',e:'Kingdom',c:'#0f6e49',w:100,d:'أكبر مجموعة في التصنيف. مثل: مملكة الحيوانات، مملكة النباتات، مملكة الفطريات.'},
+{n:'الشعبة',e:'Phylum',c:'#178a5c',w:90,d:'تجمع حيوانات لها خطة جسم متشابهة. مثل: الحبليات (لها حبل ظهري/عمود فقري) والمفصليات (أرجل مفصلية).'},
+{n:'الطائفة',e:'Class',c:'#2a9d8f',w:80,d:'مثل: الثدييات، الطيور، الحشرات، البرمائيات، الزواحف، الأسماك.'},
+{n:'الرتبة',e:'Order',c:'#3f8fb5',w:70,d:'تجمع الطوائف في مجموعات أصغر. مثل: آكلات اللحوم، الصقريات، غشائيات الأجنحة.'},
+{n:'العائلة',e:'Family',c:'#5a7fc9',w:60,d:'حيوانات متقاربة جدًا في الصفات. مثل: عائلة السنوريات (القطط).'},
+{n:'الجنس',e:'Genus',c:'#7c6fd1',w:50,d:'مجموعة أنواع قريبة جدًا من بعضها، ويُكتب بحرف كبير بالاسم العلمي مثل Panthera.'},
+{n:'النوع',e:'Species',c:'#a258b8',w:40,d:'أصغر مجموعة: أفراد يتزاوجون وينتجون صغارًا قادرة على التكاثر. مثل Panthera leo (الأسد).'}];
+const P=[
+['الحيوانات','النباتات','الفطريات','الطلائعيات'],
+['الحبليات','المفصليات','الرخويات','الديدان الحلقية'],
+['الثدييات','الحشرات','البرمائيات','الطيور','الزواحف','الأسماك'],
+['آكلات اللحوم','غشائيات الأجنحة','عديمة الذيل','الصقريات','الرئيسيات','القوارض'],
+['السنوريات','النحليات','الضفدعيات','الصقرية','الكلبيات'],
+['Panthera','Apis','Rana','Falco','Canis','Felis'],
+['P. leo','A. mellifera','R. temporaria','F. peregrinus','C. lupus','F. catus']];
+const A=[
+{em:'🦁',n:'الأسد',a:['الحيوانات','الحبليات','الثدييات','آكلات اللحوم','السنوريات','Panthera','P. leo'],
+ h:['كائن يتغذى على غيره ويتحرك','له عمود فقري','يرضع صغاره ولجسمه فرو','يأكل اللحوم وله أنياب حادة','من فصيلة القطط الكبيرة','قط كبير يزأر','اسمه العلمي Panthera leo']},
+{em:'🐝',n:'النحلة',a:['الحيوانات','المفصليات','الحشرات','غشائيات الأجنحة','النحليات','Apis','A. mellifera'],
+ h:['كائن يتغذى على الرحيق وحبوب اللقاح','أرجلها مفصلية وجسمها له هيكل خارجي','لها 6 أرجل وثلاثة أقسام للجسم','أجنحتها رقيقة كالأغشية','من عائلة النحل','جنس نحل العسل','نحلة العسل الشهيرة']},
+{em:'🐸',n:'الضفدع',a:['الحيوانات','الحبليات','البرمائيات','عديمة الذيل','الضفدعيات','Rana','R. temporaria'],
+ h:['كائن يتغذى على الحشرات','له عمود فقري','يعيش في الماء واليابسة','لا ذيل له عند البلوغ','عائلة الضفادع الحقيقية','جنس الضفادع','الضفدع العشبي']},
+{em:'🦅',n:'الصقر',a:['الحيوانات','الحبليات','الطيور','الصقريات','الصقرية','Falco','F. peregrinus'],
+ h:['كائن مفترس يتحرك','له عمود فقري','جسمه مغطى بالريش ويبيض','طائر جارح سريع','من عائلة الصقور','جنس الصقور','الصقر الحرّ (الشاهين)']}];
+
+// ---- Sound ----
+let ac,on=true;
+function tone(f,t,d,ty='sine',v=.2){if(!on)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;o.connect(g);g.connect(ac.destination);const s=ac.currentTime+t;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
+const good=()=>[523,659,784].forEach((f,i)=>tone(f,i*.09,.25));
+const bad=()=>{tone(180,0,.2,'sawtooth',.15);tone(130,.18,.3,'sawtooth',.15)};
+const win=()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.13,.35));
+document.getElementById('snd').onclick=e=>{on=!on;e.target.textContent=on?'🔊':'🔇'};
+function rain(em){for(let i=0;i<26;i++){const s=document.createElement('span');s.className='fall';s.textContent=em[i%em.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3600)}}
+const $=id=>document.getElementById(id);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+
+// ---- Tabs ----
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+ tone(660,0,.1)});
+
+// ---- Learn ----
+L.forEach((l,i)=>{const b=document.createElement('button');b.className='lv';b.style.cssText='background:'+l.c+';width:'+l.w+'%';
+ b.innerHTML=(i+1)+'. '+l.n+' <small>'+l.e+'</small>';
+ b.onclick=()=>{tone(500+i*60,0,.15);$('info').innerHTML='<b>'+(i+1)+'. '+l.n+' ('+l.e+')</b><br>'+l.d+'<br>🦁 في الأسد: <b>'+A[0].a[i]+'</b>'};
+ $('ladder').appendChild(b)});
+$('lionEx').innerHTML=A[0].a.map((x,i)=>'<span class="chip" style="background:'+L[i].c+'">'+L[i].n+': '+x+'</span>').join('');
+
+// ---- Order game ----
+let nxt=0;
+function oinit(){nxt=0;$('omsg').textContent='اضغط على المستوى الأول…';
+ $('oslots').innerHTML=L.map(()=>'<span class="slot">؟</span>').join('');
+ $('otray').innerHTML='';
+ shuf(L.map((l,i)=>i)).forEach(i=>{const b=document.createElement('button');b.textContent=L[i].n;
+  b.onclick=()=>{if(i===nxt){good();$('oslots').children[nxt].textContent=(nxt+1)+'. '+L[i].n;$('oslots').children[nxt].classList.add('f');b.remove();nxt++;
+   if(nxt===7){win();rain(['🎉','⭐','🌟']);$('omsg').textContent='🏆 ممتاز! رتّبت المستويات كلها بشكل صحيح!'}else $('omsg').textContent=rnd(['أحسنت! 👏','رائع! 🌟','صحيح! ✅'])+' ما المستوى التالي؟'}
+   else{bad();$('omsg').textContent='❌ ليس بعد! فكّر: نبدأ بالأكبر ونصغّر شيئًا فشيئًا.'}};
+  $('otray').appendChild(b)})}
+$('oreset').onclick=oinit;oinit();
+
+// ---- Lab game ----
+let ai=0,li=0,sc=0,stk=0,tries=0;
+A.forEach((a,i)=>{const b=document.createElement('button');b.innerHTML='<span class="big">'+a.em+'</span>'+a.n;b.onclick=()=>start(i);$('animals').appendChild(b)});
+$('back').onclick=()=>{$('play').style.display='none';$('pickBox').style.display='block'};
+function start(i){ai=i;li=0;tries=0;$('pickBox').style.display='none';$('play').style.display='block';$('aemoji').textContent=A[i].em;$('aname').textContent='صنّف: '+A[i].n;draw()}
+function draw(){
+ const a=A[ai];tries=0;$('sc').textContent=sc;$('st').textContent=stk;
+ $('lvlname').textContent='المستوى '+(li+1)+' من 7';
+ $('hint').textContent='💡 تلميح: '+a.h[li];
+ $('crumbs').innerHTML=L.map((l,i)=>i<li?'<span class="chip" style="background:'+l.c+'">'+l.n+': '+a.a[i]+'</span>':'<span class="chip e">'+l.n+'</span>').join('');
+ $('q').textContent='ما '+L[li].n+' التي ينتمي إليها '+a.n+'؟';
+ $('fb').textContent='';
+ const right=a.a[li],ops=shuf([right,...shuf(P[li].filter(x=>x!==right)).slice(0,3)]);
+ $('opts').innerHTML='';
+ ops.forEach(o=>{const b=document.createElement('button');b.textContent=o;if(li>=5)b.style.direction='ltr';
+  b.onclick=()=>{if(o===right){b.classList.add('good');good();sc+=tries?5:10;stk++;$('sc').textContent=sc;$('st').textContent=stk;
+    $('fb').textContent=rnd(['أحسنت! 👏','ممتاز! 🌟','رائع يا عالم المستقبل! 🔬','إجابة صحيحة! ✅']);
+    [...$('opts').children].forEach(x=>x.disabled=true);
+    setTimeout(()=>{li++;if(li<7)draw();else finish()},900)}
+   else{b.classList.add('bad');b.disabled=true;bad();tries++;stk=0;$('st').textContent=0;$('fb').textContent=rnd(['حاول مرة أخرى 💪','قريب! اقرأ التلميح 💡','لا بأس، المحاولة طريق التعلّم 🌱'])}};
+  $('opts').appendChild(b)})}
+function finish(){win();rain(['🎉','⭐','🏆','🌟']);
+ const a=A[ai];$('crumbs').innerHTML=L.map((l,i)=>'<span class="chip" style="background:'+l.c+'">'+l.n+': '+a.a[i]+'</span>').join('');
+ $('q').textContent='🏆 أحسنت! أكملت تصنيف '+a.n+' بنجاح';$('lvlname').textContent='اكتمل ✅';$('hint').textContent='الاسم العلمي: '+a.a[5]+' '+a.a[6].split(' ')[1];
+ $('opts').innerHTML='';$('fb').textContent='مجموع نقاطك: '+sc+' ⭐ – جرّب حيوانًا آخر!'}
+</script>
+</body>
+</html>
